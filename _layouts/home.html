@@ -1,0 +1,26 @@
+---
+layout: default
+---
+<section class="hero">
+  <div class="eyebrow">HELP CENTER</div>
+  <h1>{{ page.title }}</h1>
+  <p>Find clear, practical information for AOL Desktop Gold downloads, setup, account access, and troubleshooting.</p>
+  <label class="search-wrap">
+    <span aria-hidden="true">⌕</span>
+    <input id="doc-search" type="search" placeholder="Search documentation..." autocomplete="off">
+  </label>
+  <div id="search-results" class="search-results" aria-live="polite"></div>
+</section>
+<div class="home-intro">{{ content }}</div>
+<h2>Browse documentation</h2>
+<div class="doc-grid">
+  {% assign docs = site.pages | where_exp: "p", "p.category" | sort: "nav_order" %}
+  {% for doc in docs %}
+  <a class="doc-card" href="{{ doc.url | relative_url }}">
+    <span class="card-category">{{ doc.category }}</span>
+    <strong>{{ doc.title }}</strong>
+    <span>{{ doc.description }}</span>
+    <span class="card-more">Read guide →</span>
+  </a>
+  {% endfor %}
+</div>
