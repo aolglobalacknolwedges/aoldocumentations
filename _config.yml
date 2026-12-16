@@ -1,0 +1,12 @@
+title: AOL Global Acknowledges
+description: Independent informational guides for AOL Desktop Gold downloads, installation, accounts, and troubleshooting.
+url: ""
+baseurl: ""
+markdown: kramdown
+permalink: /:categories/:title/
+plugins: []
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
